@@ -1,0 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Hiệu ứng chọn đáp án */
+.option-label {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.option-label:hover {
+    background-color: #f8fafc;
+    border-color: #3b82f6;
+}
+
+.radio-custom {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #cbd5e1;
+    border-radius: 50%;
+    display: inline-block;
+    position: relative;
+    margin-right: 12px;
+    vertical-align: middle;
+}
+
+input[type="radio"]:checked+.radio-custom {
+    border-color: #3b82f6;
+}
+
+input[type="radio"]:checked+.radio-custom::after {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background: #3b82f6;
+    position: absolute;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Màu sắc kết quả */
+.correct-answer {
+    background-color: #dcfce7 !important;
+    border-color: #22c55e !important;
+}
+
+.wrong-answer {
+    background-color: #fee2e2 !important;
+    border-color: #ef4444 !important;
+}
+
+/* Palette câu hỏi */
+.palette-btn.answered {
+    background-color: #3b82f6;
+    color: white;
+    border-color: #3b82f6;
+}
+
+.palette-btn.correct {
+    background-color: #22c55e;
+    color: white;
+    border-color: #22c55e;
+}
+
+.palette-btn.wrong {
+    background-color: #ef4444;
+    color: white;
+    border-color: #ef4444;
+}
+
+/* Animation */
+.fade-in {
+    animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
